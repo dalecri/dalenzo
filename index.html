@@ -288,11 +288,11 @@ dialog::backdrop{background:rgb(10 10 10/.45)}
     <div class="end"><h2 data-t="atelier_title"></h2>
     <p class="big" data-t="atelier_body"></p>
     <p class="big" data-t="shop_line"></p>
-    <a class="btn" data-ig href="#"><span data-t="ig"></span></a></div>
+    <a class="btn" data-ig hidden href="#"><span data-t="ig"></span></a></div>
   </section>
 </main>
 
-<footer class="wrap foot"><span>© 2026 DALENZO</span><a data-ig href="#">Instagram</a><span class="r">Laurentides, Québec</span></footer>
+<footer class="wrap foot"><span>© 2026 DALENZO</span><a data-ig hidden href="#">Instagram</a><span class="r">Laurentides, Québec</span></footer>
 
 <dialog id="sheet" aria-labelledby="sh-t">
   <div class="dh"><h2 id="sh-t" data-t="cart_title"></h2><button class="xb" type="button" id="sh-x"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
@@ -304,7 +304,7 @@ dialog::backdrop{background:rgb(10 10 10/.45)}
 /* ============================================================
    EASY THINGS TO CHANGE
    ============================================================ */
-var INSTAGRAM = "https://www.instagram.com/dalenzoatelier/";
+var INSTAGRAM = "";   // empty = no Instagram anywhere on the page. Paste the full link between the quotes to bring it back
 var BATCH     = {no:"01", size:20, perColour:7};  /* perColour = most of one colourway a person can take */
 var SWING     = 1;      /* 0 = the bag barely moves, 1 = normal, 2 = lively */
 var MAX_CHARMS = 5;     /* how many charms fit on one bag */
@@ -736,7 +736,7 @@ function setLang(l){lang=T[l]?l:"en";document.documentElement.lang=lang==="fr"?"
   $("lang").textContent=t("other");$("lang").setAttribute("aria-label",t("other_a"));$("lang").lang=lang==="fr"?"en":"fr";$("sh-x").setAttribute("aria-label",t("close"));cv.setAttribute("aria-label",t("bagword"));
   drawRail();drawCard();drawBags();count();drawPicked();if($("sheet").open)drawSheet();}
 $("lang").addEventListener("click",function(){setLang(lang==="fr"?"en":"fr");store("dalenzo-lang",lang);});
-document.querySelectorAll("[data-ig]").forEach(function(a){a.href=INSTAGRAM;a.target="_blank";a.rel="noopener";});
+document.querySelectorAll("[data-ig]").forEach(function(a){if(!INSTAGRAM){a.remove();return}a.hidden=false;a.href=INSTAGRAM;a.target="_blank";a.rel="noopener";});
 var bl=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();
 setLang(store("dalenzo-lang")||(bl.indexOf("en")===0?"en":"fr")); /* the visitor's choice, else their browser, else French */
 paint();size();makeWorld();
